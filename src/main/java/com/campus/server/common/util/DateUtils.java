@@ -1,0 +1,20 @@
+package com.campus.server.common.util;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public class DateUtils {
+    public static final String DATE_FORMAT = "yyyy-MM-dd";
+    public static final String DATETIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
+
+    public static String format(LocalDateTime dateTime) {
+        return format(dateTime, DATETIME_FORMAT);
+    }
+
+    public static String format(LocalDateTime dateTime, String pattern) {
+        if (dateTime == null) {
+            return null;
+        }
+        return dateTime.format(DateTimeFormatter.ofPattern(pattern));
+    }
+}
